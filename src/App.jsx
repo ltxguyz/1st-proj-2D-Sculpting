@@ -667,7 +667,7 @@ function App() {
   return (
     <div className="app">
       <div className="toolbar">
-        <h2 className="toolbar-title">project1</h2>
+        <h2 className="toolbar-title">2D Sculpting</h2>
 
         <div className="toolbar-section">
           <h3>Shape</h3>
