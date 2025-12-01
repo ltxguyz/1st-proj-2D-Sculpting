@@ -235,6 +235,15 @@ function App() {
           return currentHistory
         })
       }
+      // Brush size shortcuts: "[" to decrease, "]" to increase
+      else if (e.key === '[') {
+        e.preventDefault()
+        setBrushSize((currentSize) => Math.max(10, currentSize - 5))
+      }
+      else if (e.key === ']') {
+        e.preventDefault()
+        setBrushSize((currentSize) => Math.min(100, currentSize + 5))
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
@@ -324,8 +333,8 @@ function App() {
       ctx.beginPath()
       ctx.arc(cursorPos.x, cursorPos.y, brushSize, 0, 2 * Math.PI)
       ctx.strokeStyle = brushMode === 'pull' ? '#4caf50' : '#f44336'
-      ctx.lineWidth = 2
-      ctx.setLineDash([5, 5])
+      ctx.lineWidth = 1
+      ctx.setLineDash([3, 3])
       ctx.stroke()
       ctx.setLineDash([])
     }
